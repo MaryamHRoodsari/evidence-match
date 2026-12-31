@@ -1,0 +1,26 @@
+{
+  "facts": [
+    {"id":"E01","role":"Weather lab","skills":["python","forecasting"],"text":"Built Python forecasts for hourly wind speed using station readings.","verified":true},
+    {"id":"E02","role":"Data studio","skills":["sql","postgresql"],"text":"Optimised SQL queries on PostgreSQL for daily reporting.","verified":true},
+    {"id":"E03","role":"Weather lab","skills":["sensor-qa","uncertainty"],"text":"Measured prediction interval coverage and flagged sensor drift.","verified":true},
+    {"id":"E04","role":"Data studio","skills":["docker","fastapi"],"text":"Packaged a FastAPI reporting service with Docker.","verified":true},
+    {"id":"E05","role":"Personal notes","skills":["pytorch"],"text":"PyTorch distributed training for vision models.","verified":false},
+    {"id":"E06","role":"Hydrology project","skills":["python","numpy"],"text":"Processed river discharge measurements with Python and NumPy.","verified":true}
+  ],
+  "jobs": [
+    {"id":"weather","title":"Forecasting engineer","requirements":[
+      {"label":"Build Python pipelines","any":["python"]},
+      {"label":"Model temporal data","any":["forecasting","time-series"]},
+      {"label":"Validate uncertainty","any":["uncertainty"]},
+      {"label":"Use PyTorch or JAX","any":["pytorch","jax"],"optional":true}]},
+    {"id":"api","title":"Backend engineer","requirements":[
+      {"label":"Deploy FastAPI with Docker in one role","all":["fastapi","docker"]},
+      {"label":"Query SQL databases","any":["sql","postgresql"]},
+      {"label":"Use Python and SQL in one role","all":["python","sql"]},
+      {"label":"Manage Kubernetes","any":["kubernetes"],"optional":true}]},
+    {"id":"vision","title":"Vision research engineer","requirements":[
+      {"label":"Train deep learning models","any":["pytorch","tensorflow"]},
+      {"label":"Work with NumPy","any":["numpy"]},
+      {"label":"Build computer vision systems","any":["vision"]}]}
+  ]
+}
