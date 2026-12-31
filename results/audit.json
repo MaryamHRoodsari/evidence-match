@@ -1,0 +1,170 @@
+[
+  {
+    "job": "weather",
+    "title": "Forecasting engineer",
+    "required": 3,
+    "supported": 3,
+    "trace": [
+      {
+        "label": "Build Python pipelines",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E01",
+          "E06"
+        ],
+        "source": {
+          "id": "E01",
+          "role": "Weather lab",
+          "skills": [
+            "python",
+            "forecasting"
+          ],
+          "text": "Built Python forecasts for hourly wind speed using station readings.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Model temporal data",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E01"
+        ],
+        "source": {
+          "id": "E01",
+          "role": "Weather lab",
+          "skills": [
+            "python",
+            "forecasting"
+          ],
+          "text": "Built Python forecasts for hourly wind speed using station readings.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Validate uncertainty",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E03"
+        ],
+        "source": {
+          "id": "E03",
+          "role": "Weather lab",
+          "skills": [
+            "sensor-qa",
+            "uncertainty"
+          ],
+          "text": "Measured prediction interval coverage and flagged sensor drift.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Use PyTorch or JAX",
+        "optional": true,
+        "status": "review",
+        "eligible": [],
+        "source": null
+      }
+    ]
+  },
+  {
+    "job": "api",
+    "title": "Backend engineer",
+    "required": 3,
+    "supported": 2,
+    "trace": [
+      {
+        "label": "Deploy FastAPI with Docker in one role",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E04"
+        ],
+        "source": {
+          "id": "E04",
+          "role": "Data studio",
+          "skills": [
+            "docker",
+            "fastapi"
+          ],
+          "text": "Packaged a FastAPI reporting service with Docker.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Query SQL databases",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E02"
+        ],
+        "source": {
+          "id": "E02",
+          "role": "Data studio",
+          "skills": [
+            "sql",
+            "postgresql"
+          ],
+          "text": "Optimised SQL queries on PostgreSQL for daily reporting.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Use Python and SQL in one role",
+        "optional": false,
+        "status": "review",
+        "eligible": [],
+        "source": null
+      },
+      {
+        "label": "Manage Kubernetes",
+        "optional": true,
+        "status": "review",
+        "eligible": [],
+        "source": null
+      }
+    ]
+  },
+  {
+    "job": "vision",
+    "title": "Vision research engineer",
+    "required": 3,
+    "supported": 1,
+    "trace": [
+      {
+        "label": "Train deep learning models",
+        "optional": false,
+        "status": "review",
+        "eligible": [],
+        "source": null
+      },
+      {
+        "label": "Work with NumPy",
+        "optional": false,
+        "status": "supported",
+        "eligible": [
+          "E06"
+        ],
+        "source": {
+          "id": "E06",
+          "role": "Hydrology project",
+          "skills": [
+            "python",
+            "numpy"
+          ],
+          "text": "Processed river discharge measurements with Python and NumPy.",
+          "verified": true
+        }
+      },
+      {
+        "label": "Build computer vision systems",
+        "optional": false,
+        "status": "review",
+        "eligible": [],
+        "source": null
+      }
+    ]
+  }
+]
