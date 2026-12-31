@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence match · Maryam Roodsari</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152e43;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 36px 26px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,small{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.2px;color:#50657b}
+header{border-bottom:1px solid #c9d2dc;padding-bottom:18px}
+header b{color:var(--ink)}h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:28px 0 10px}
+p{margin:0;color:#485e73}nav{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 18px}
+button,select{cursor:pointer;border:1px solid #c9d2dc;background:white;color:#1c384e;border-radius:8px;padding:10px 16px;font:600 14px system-ui}
+button[aria-pressed=true]{background:#152e43;color:#fff;border-color:#152e43}
+section{padding:25px 28px;background:#fff;border:1px solid #dfe5e9;border-radius:14px}
+h2{font-size:21px;letter-spacing:-.03em;margin:0}footer{margin-top:24px;font-size:11px}
+aside{background:var(--pale);color:var(--ink);padding:16px 21px;border-radius:9px;margin-top:18px;font-size:15px}
+small{font-size:11px;display:block;margin-bottom:3px}strong{color:var(--ink)}select{max-width:100%}
+@media(max-width:680px){main{padding:20px 14px}section{padding:16px}footer,header{font-size:10px}button{padding:8px 11px}.row{align-items:flex-start;flex-direction:column}select{font-size:13px}}
+
+:root{--ink:#51479d;--pale:#ecebfb}
+.entry{display:grid;grid-template-columns:28% 1fr 100px;gap:22px;border-top:1px solid #e0e6ea;padding:15px 0;font-size:15px;align-items:center}
+.entry:last-child{padding-bottom:0}.row{padding-bottom:20px}.tag{border-radius:8px;text-align:center;padding:5px 9px;background:#e1f4ec;color:#156447;font-weight:600;font-size:13px}
+.review{color:#8e5016;background:#fff0d9}.entry small{color:#68788b}
+@media(max-width:680px){.entry{grid-template-columns:1fr;gap:8px}.tag{justify-self:start}}
+</style>
+<main><header><b>Evidence match &nbsp; / &nbsp; Applied NLP</b><span>Synthetic data</span></header>
+<h1>Which claims can a CV support?</h1><p>Choose a role to trace each requirement back to a verified statement.</p>
+<nav aria-label="Cases"></nav>
+<section aria-live="polite">
+<div class="row"><h2 id="role"></h2><strong id="summary"></strong></div><div id="rows"></div></section><aside id="note"></aside><footer><span>Maryam Roodsari</span><span>Verified references only &nbsp; / &nbsp; Offline demo</span></footer></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+
+let active='api';
+for(const r of data){
+  const button=document.createElement('button');button.textContent=r.title;button.value=r.job;
+  button.onclick=()=>{active=r.job;render()};document.querySelector('nav').append(button);
+}
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.value===active));
+  const r=data.find(e=>e.job===active);
+  $('role').textContent=r.title;
+  $('summary').textContent=r.supported+' of '+r.required+' required items supported';
+  $('rows').replaceChildren();
+  for(const item of r.trace){
+    const row=document.createElement('div');row.className='entry';
+    const label=node('b',item.label);label.prepend(node('small',item.optional?'Optional':'Required'));
+    const f=item.source;
+    const excerpt=node('p',f?f.text:'No single verified source supports this requirement.');
+    if(f) excerpt.prepend(node('small',f.id+'  /  '+f.role));
+    const status=node('span',f?'Supported':'Review');status.className='tag'+(f?'':' review');
+    row.append(label,excerpt,status);$('rows').append(row);
+  }
+  $('note').textContent=({api:'Python and SQL appear in separate records. The verifier leaves the combined claim for review. It cannot infer that both were used together.',weather:'The optional deep learning requirement stays visible. It has no effect on required coverage.',vision:'A note mentions PyTorch but has no verification. Similarity cannot make that note eligible.'})[active];
+}
+render();
+</script></html>
